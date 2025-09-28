@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AMORE — Dubai Romantic Agency: Surprise Dates & Proposals</title>
+  <meta name="description" content="A thoughtful romantic agency in Dubai: subtle surprises, sunset yacht moments, and proposals — discreetly handled." />
+  <meta property="og:title" content="AMORE — Dubai Romantic Agency" />
+  <meta property="og:description" content="Not sales — subtle care. Surprise dates & proposals in Dubai, quietly organised with taste." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://example.com/amore" />
+  <meta name="theme-color" content="#7F1D1D" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .glass{backdrop-filter:saturate(1.6) blur(10px);background:rgba(255,255,255,.06)}
+    .gradient-hero{background:radial-gradient(1200px 600px at 15% 20%,rgba(185,28,28,.18),transparent 50%),radial-gradient(800px 500px at 85% 10%,rgba(30,64,175,.18),transparent 50%),linear-gradient(180deg,rgba(2,6,23,1) 0%,rgba(2,6,23,.85) 70%,rgba(2,6,23,1) 100%)}
+    .section{scroll-margin-top:96px}
+    .shadow-soft{box-shadow:0 10px 30px rgba(0,0,0,.15)}
+    .card{transition:transform .2s ease, box-shadow .2s ease}
+    .card:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(0,0,0,.2)}
+    .pill{border-radius:9999px}
+    .love-mark{letter-spacing:.35em;opacity:.06}
+    .serif{font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif}
+  </style>
+  <script>
+    // --- Minimal analytics stub ---
+    window.analyticsEvents = [];
+    function track(event, label){
+      window.analyticsEvents.push({ts:Date.now(),event,label});
+      console.debug("[track]", event, label);
+    }
+
+    // --- i18n dictionary ---
+    const i18n = {
+      en: {
+        nav_home: "Home",
+        nav_packages: "Ideas & Scenarios",
+        nav_portfolio: "Portfolio",
+        nav_process: "Process",
+        nav_faq: "FAQ",
+        nav_contact: "Contacts",
+
+        hero_kicker: "Dubai Romantic Agency",
+        hero_title: "Romance, handled softly",
+        hero_sub: "We quietly imagine and gently orchestrate surprises, dates and proposals — tailored to the two of you.",
+
+        cta_whatsapp: "WhatsApp",
+        cta_ideas: "Get ideas",
+        cta_call_link: "Prefer a quick call? Free 15‑min call",
+
+        vprops_title: "Why AMORE",
+        v1: "Taste over noise: subtle, thoughtful detail",
+        v2: "Discreet logistics & timing windows",
+        v3: "Sunset yacht • desert • private beach",
+        v4: "Photo/video only if it serves the moment",
+
+        about_soft_title: "About AMORE",
+        about1: "AMORE is your personal romantic agency that invents and fully delivers a surprise, a date, or a gift for your loved one.",
+        about2: "We organise moments of any complexity and budget, respecting personal nuances and wishes.",
+        about3: "AMORE frees your time and brings joy to your partner. A small secret: AMORE is SCD — Secret Cupid Division.",
+
+        mission_title: "Project Mission",
+        mission_p1: "AMORE is about love, joy and sincere emotion.",
+        mission_p2: "Our mission is not only to preserve romance, but to help it grow in your relationship — gently adding a log to the fire every now and then.",
+        mission_p3: "Is there anything more beautiful than love?",
+
+        packages_title: "Ideas & scenarios — examples",
+
+        p1_title: "Home Surprise ‘Light’",
+        p1_tag: "notes & petals, soft lights",
+        p1_desc: "Mini‑decor, flowers, notes, ambient light/music, discreet logistics.",
+        p1_price: "from AED 1,200",
+
+        p2_title: "‘Welcome Home’ (airport → home)",
+        p2_tag: "from arrivals to a glowing home",
+        p2_desc: "Driver/transfer, surprise meet, home glow‑up on arrival.",
+        p2_price: "from AED 3,500",
+
+        p3_title: "Sunset Yacht Date (2–3h)",
+        p3_tag: "golden hour, city lights",
+        p3_desc: "Yacht, light decor, drinks/snack set, curated playlist, 1h photographer (optional).",
+        p3_price: "from AED 6,900",
+
+        p4_title: "Desert Picnic / Private Beach",
+        p4_tag: "sand, hush, and a sky of candles",
+        p4_desc: "Set‑up, table & decor, throws, food basket, photo (optional).",
+        p4_price: "from AED 4,500",
+
+        p5_title: "Proposal (Premium)",
+        p5_tag: "a moment they’ll replay forever",
+        p5_desc: "Bespoke concept, decor/lighting, live music, video direction (2 cams) — without stealing the moment.",
+        p5_price: "by quote",
+
+        add_ons: "If it feels right, we can add: live music, private chef, drone, special effects (where allowed), S‑class/limo, XXL flowers, projections, initials.",
+
+        process_title: "How it works",
+        step1: "Mini‑brief (3 minutes) — date, context, 3 likes / 3 dislikes, secrecy.",
+        step2: "2–3 directions with budgets & timing.",
+        step3: "Booking & 50% deposit.",
+        step4: "Production & logistics — purchases, set‑up, vendor coordination.",
+        step5: "The moment — our team is invisible and on standby.",
+        step6: "Delivery of photo/video (if added).",
+
+        portfolio_title: "Portfolio (preview)",
+        partners_title: "Partners",
+
+        ctaideas_title: "Gentle ideas for your date",
+        ctaideas_text: "Tell us the date, the context and 3 things they love — we’ll suggest 2–3 ideas today.",
+
+        form_title: "Quick brief",
+        f_name: "Your name",
+        f_phone: "WhatsApp / Phone",
+        f_email: "Email (optional)",
+        f_datetime: "Date & time window",
+        f_budget: "Budget range (AED)",
+        f_loc: "Location",
+        f_loc_opts: "Home,Yacht,Desert,Beach,Hotel,Other",
+        f_likes: "3 things they love",
+        f_dislikes: "3 things to avoid",
+        f_photo: "Photo/Video add‑on",
+        f_photo_opts: "No,Yes",
+        f_secret: "Secrecy level",
+        f_comments: "Comments",
+        f_submit: "Send brief",
+        policy: "50% deposit to book. Cancellation: before T‑72h — 100% refund minus actual purchases; T‑72h..T‑24h — 50%; after T‑24h — no refund. VAT 5% where applicable.",
+        confidentiality: "We keep surprises secret. NDA on request",
+
+        faq_title: "FAQ",
+        q1: "How much does it cost?",
+        a1: "From AED 1,200 for a mini surprise; proposals are quoted individually after the mini‑brief.",
+        q2: "How fast can you deliver?",
+        a2: "Usually 3–7 days; express 72h is possible, subject to availability.",
+        q3: "Can you keep it secret?",
+        a3: "Yes. Separate chat, masked bookings, delivery windows.",
+        q4: "What’s included?",
+        a4: "Concept, planning, vendor management, set‑up & coordination; add‑ons — if appropriate.",
+        q5: "Payment & cancellation?",
+        a5: "50% deposit to book; policy as above.",
+
+        contacts_title: "Contacts",
+        contacts_copy: "Dubai & UAE on request. 10:00–20:00; urgent cases by arrangement.",
+        footer_line: "Love, thoughtfully engineered.",
+      },
+
+      ru: {
+        nav_home: "Главная",
+        nav_packages: "Идеи и сценарии",
+        nav_portfolio: "Портфолио",
+        nav_process: "Как работаем",
+        nav_faq: "FAQ",
+        nav_contact: "Контакты",
+
+        hero_kicker: "Романтик‑агентство в Дубае",
+        hero_title: "Романтика, бережно и тонко",
+        hero_sub: "Мы тихо придумываем и аккуратно организуем сюрпризы, свидания и предложения — под вкусы вашей пары.",
+
+        cta_whatsapp: "WhatsApp",
+        cta_ideas: "Получить идеи",
+        cta_call_link: "Удобнее созвон? Бесплатный звонок 15 мин",
+
+        vprops_title: "Почему AMORE",
+        v1: "Вкус важнее шума: тонкие, продуманные детали",
+        v2: "Деликатная логистика и окна времени",
+        v3: "Закатная яхта • пустыня • приватный пляж",
+        v4: "Фото/видео — только если это не мешает моменту",
+
+        about_soft_title: "О проекте",
+        about1: "AMORE — ваше персональное романтическое агентство, которое придумывает и полностью реализовывает сюрприз, свидание или подарок для вашей второй половинки.",
+        about2: "Мы организуем моменты любой сложности и на любой бюджет, учитывая индивидуальные особенности и пожелания.",
+        about3: "AMORE — верный партнёр, который освобождает ваше время и дарит счастье вашей второй половинке. Маленькая тайна: AMORE — это СПК. Секретное подразделение Купидона.",
+
+        mission_title: "Миссия проекта",
+        mission_p1: "AMORE — это про любовь, счастье, радость и искренние эмоции.",
+        mission_p2: "Наша миссия — не только сохранять романтику, но и приумножать её в вашей паре, время от времени подбрасывая ‘дрова’ в романтический костёр.",
+        mission_p3: "Разве может быть что‑то прекраснее, чем любовь?",
+
+        packages_title: "Идеи и сценарии — примеры",
+
+        p1_title: "Домашний сюрприз «Лайт»",
+        p1_tag: "записки и лепестки, мягкий свет",
+        p1_desc: "Мини‑декор, цветы, открытки, свет/музыка, деликатная логистика.",
+        p1_price: "от 1 200 AED",
+
+        p2_title: "«Welcome Home» (из аэропорта домой)",
+        p2_tag: "из прилёта — в тёплую атмосферу",
+        p2_desc: "Шофёр/трансфер, встреча‑сюрприз, домашний glow‑up к приезду.",
+        p2_price: "от 3 500 AED",
+
+        p3_title: "Закат на яхте (2–3 ч)",
+        p3_tag: "золотой час, огни города",
+        p3_desc: "Яхта, лёгкий декор, напитки/снек‑сет, плейлист; фотограф 1 ч (по желанию).",
+        p3_price: "от 6 900 AED",
+
+        p4_title: "Пикник в пустыне / приватный пляж",
+        p4_tag: "песок, тишина и небо огней",
+        p4_desc: "Сетап, стол/декор, пледы, фуд‑корзина, фото (по желанию).",
+        p4_price: "от 4 500 AED",
+
+        p5_title: "Proposal (Премиум)",
+        p5_tag: "момент, к которому возвращаются снова",
+        p5_desc: "Персональный сценарий, свет/декор, живая музыка, режиссура видео (2 камеры) — не забирая момент у пары.",
+        p5_price: "по смете",
+
+        add_ons: "Если это уместно, добавим: живая музыка, private‑chef, дрон, спецэффекты (где возможно), S‑class/лимо, XXL‑букеты, проекции, инициалы.",
+
+        process_title: "Как это работает",
+        step1: "Мини‑бриф (3 минуты): дата, контекст, 3 «любит» / 3 «не любит», секретность.",
+        step2: "2–3 направления с бюджетом и таймингом.",
+        step3: "Бронирование и предоплата 50%.",
+        step4: "Продакшн и логистика: закупки, сетап, координация подрядчиков.",
+        step5: "Момент — команда незаметно на подхвате.",
+        step6: "Передача фото/видео (если добавлено).",
+
+        portfolio_title: "Портфолио (пример)",
+        partners_title: "Партнёры",
+
+        ctaideas_title: "Идеи мягкого свидания",
+        ctaideas_text: "Напишите дату, контекст и 3 «любит» — предложим 2–3 идеи сегодня.",
+
+        form_title: "Короткий бриф",
+        f_name: "Ваше имя",
+        f_phone: "WhatsApp / Телефон",
+        f_email: "Email (необязательно)",
+        f_datetime: "Дата и диапазон времени",
+        f_budget: "Бюджет (AED)",
+        f_loc: "Локация",
+        f_loc_opts: "Дом,Яхта,Пустыня,Пляж,Отель,Другое",
+        f_likes: "3 «любит»",
+        f_dislikes: "3 «не любит»",
+        f_photo: "Фото/Видео",
+        f_photo_opts: "Нет,Да",
+        f_secret: "Уровень секретности",
+        f_comments: "Комментарий",
+        f_submit: "Отправить бриф",
+        policy: "Предоплата 50%. Отмена: до T‑72ч — возврат 100% (минус закупки); T‑72ч..T‑24ч — 50%; после T‑24ч — без возврата. НДС/VAT 5% при необходимости.",
+        confidentiality: "Сюрпризы сохраняем в секрете. NDA по запросу",
+
+        faq_title: "Вопросы и ответы",
+        q1: "Сколько это стоит?",
+        a1: "От 1 200 AED за мини‑сюрприз; proposals считаем индивидуально после мини‑брифа.",
+        q2: "Как быстро можете сделать?",
+        a2: "Обычно 3–7 дней; экспресс 72 часа — при наличии слотов.",
+        q3: "Секретность реально сохраните?",
+        a3: "Да: отдельный чат, ‘маскировка’ заказов, окна доставки.",
+        q4: "Что включено?",
+        a4: "Концепт, планирование, управление подрядчиками, сетап и координация; опции — только если это уместно.",
+        q5: "Оплата и отмена?",
+        a5: "50% предоплата; политика как выше.",
+
+        contacts_title: "Контакты",
+        contacts_copy: "Дубай и ОАЭ по запросу. 10:00–20:00; срочные кейсы — по договорённости.",
+        footer_line: "Любовь, продуманная до деталей.",
+      }
+    };
+
+    let LANG = 'ru';
+    function applyI18n(){
+      document.querySelectorAll('[data-i18n]').forEach(el=>{
+        const key = el.getAttribute('data-i18n');
+        const dict = i18n[LANG];
+        const val = dict && dict[key];
+        if(val!==undefined) el.textContent = val; else console.warn('[i18n missing]', LANG, key);
+      });
+      const loc = document.getElementById('f_loc');
+      if(loc){ loc.innerHTML = (i18n[LANG].f_loc_opts||'').split(',').filter(Boolean).map(o=>`<option>${o}</option>`).join(''); }
+      const pv = document.getElementById('f_photo');
+      if(pv){ pv.innerHTML = (i18n[LANG].f_photo_opts||'').split(',').filter(Boolean).map(o=>`<option>${o}</option>`).join(''); }
+      document.documentElement.lang = LANG === 'en' ? 'en' : 'ru';
+    }
+    function setLang(lang){
+      LANG = lang; applyI18n(); track('lang_switch', lang);
+      document.getElementById('btn-en').classList.toggle('bg-white', lang==='en');
+      document.getElementById('btn-en').classList.toggle('text-slate-900', lang==='en');
+      document.getElementById('btn-ru').classList.toggle('bg-white', lang==='ru');
+      document.getElementById('btn-ru').classList.toggle('text-slate-900', lang==='ru');
+    }
+    document.addEventListener('DOMContentLoaded',()=>{
+      setLang('ru');
+      const form = document.getElementById('brief');
+      form.addEventListener('submit', (e)=>{
+        e.preventDefault();
+        const data = Object.fromEntries(new FormData(form).entries());
+        track('form_submit', JSON.stringify(data));
+        const toast = document.getElementById('toast');
+        toast.classList.remove('hidden');
+        setTimeout(()=>toast.classList.add('hidden'), 3200);
+        form.reset(); applyI18n();
+      });
+    });
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "AMORE Romantic Agency",
+    "areaServed": "Dubai, UAE",
+    "url": "https://example.com/amore",
+    "sameAs": ["https://instagram.com/yourhandle","https://t.me/yourhandle"],
+    "telephone": "+971-XX-XXX-XXXX"
+  }
+  </script>
+</head>
+<body class="bg-slate-950 text-white selection:bg-rose-200 selection:text-slate-900">
+  <!-- Header -->
+  <header class="fixed inset-x-0 top-0 z-50 backdrop-blur border-b border-white/10 bg-slate-900/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#home" class="font-semibold tracking-wide text-rose-200">AMORE</a>
+      <nav class="hidden md:flex gap-6 text-sm text-white/80">
+        <a href="#packages" class="hover:text-white" data-i18n="nav_packages"></a>
+        <a href="#portfolio" class="hover:text-white" data-i18n="nav_portfolio"></a>
+        <a href="#process" class="hover:text-white" data-i18n="nav_process"></a>
+        <a href="#faq" class="hover:text-white" data-i18n="nav_faq"></a>
+        <a href="#contacts" class="hover:text-white" data-i18n="nav_contact"></a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <div class="glass pill border border-white/10 flex p-1 text-xs">
+          <button id="btn-en" class="px-2 py-1 pill" onclick="setLang('en')">EN</button>
+          <button id="btn-ru" class="px-2 py-1 pill text-white/90" onclick="setLang('ru')">RU</button>
+        </div>
+        <a href="#brief-section" class="ml-3 hidden md:inline-flex pill bg-rose-200 hover:bg-rose-100 text-slate-900 font-medium px-4 py-2" data-track="header_getideas" data-i18n="cta_ideas"></a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="gradient-hero pt-28 md:pt-32 pb-16 md:pb-20 section">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <div class="text-rose-200 font-medium mb-3" data-i18n="hero_kicker"></div>
+        <h1 class="serif text-3xl sm:text-4xl lg:text-5xl font-semibold leading-tight" data-i18n="hero_title"></h1>
+        <p class="mt-4 text-white/80 max-w-xl" data-i18n="hero_sub"></p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="https://wa.me/0000000000" target="_blank" class="pill bg-white text-slate-900 font-medium px-5 py-3" data-i18n="cta_whatsapp" data-track="hero_whatsapp"></a>
+          <a href="#brief-section" class="pill glass border border-white/10 px-5 py-3" data-i18n="cta_ideas" data-track="hero_getideas"></a>
+        </div>
+        <div class="mt-6 text-white/60 text-sm">Sunset yacht • Desert & Beach • Private Chef</div>
+      </div>
+      <div class="relative">
+        <div class="aspect-[4/3] bg-gradient-to-tr from-rose-200/20 to-indigo-200/20 rounded-3xl border border-white/10 shadow-soft overflow-hidden flex items-center justify-center">
+          <div class="text-center px-6">
+            <div class="love-mark text-7xl md:text-8xl font-black uppercase text-white" aria-hidden="true">LOVE</div>
+            <p class="mt-4 text-white/70">Add your hero photo/video here</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Soft About (3 columns) -->
+  <section class="py-10 section">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-8 text-center">
+      <p class="glass rounded-2xl p-6 border border-white/10 text-white/80"><span class="serif font-semibold text-rose-200">AMORE</span> — <span data-i18n="about1"></span></p>
+      <p class="glass rounded-2xl p-6 border border-white/10 text-white/80"><span class="serif font-semibold text-rose-200">AMORE</span> — <span data-i18n="about2"></span></p>
+      <p class="glass rounded-2xl p-6 border border-white/10 text-white/80"><span class="serif font-semibold text-rose-200">AMORE</span>. <span data-i18n="about3"></span></p>
+    </div>
+  </section>
+
+  <!-- Mission -->
+  <section class="py-8 md:py-12 section">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="serif text-2xl md:text-3xl font-semibold mb-4" data-i18n="mission_title"></h2>
+      <p class="text-white/80" data-i18n="mission_p1"></p>
+      <p class="text-white/80 mt-3" data-i18n="mission_p2"></p>
+      <p class="text-white/60 mt-4 italic" data-i18n="mission_p3"></p>
+    </div>
+  </section>
+
+  <!-- Ideas & Scenarios (formerly Packages) -->
+  <section id="packages" class="py-10 md:py-14 section">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl md:text-3xl font-semibold mb-8" data-i18n="packages_title"></h2>
+      <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
+        <!-- P1 -->
+        <article class="card glass border border-white/10 rounded-3xl p-6 flex flex-col">
+          <h3 class="text-xl font-semibold" data-i18n="p1_title"></h3>
+          <div class="text-white/60 italic mt-1" data-i18n="p1_tag"></div>
+          <p class="text-white/70 mt-2" data-i18n="p1_desc"></p>
+          <div class="mt-4 text-white/60 text-sm" data-i18n="p1_price"></div>
+          <a href="#brief-section" class="mt-6 pill bg-rose-200 hover:bg-rose-100 text-slate-900 text-sm font-medium px-4 py-2 self-start" data-i18n="cta_ideas" data-track="pkg_p1"></a>
+        </article>
+        <!-- P2 -->
+        <article class="card glass border border-white/10 rounded-3xl p-6 flex flex-col">
+          <h3 class="text-xl font-semibold" data-i18n="p2_title"></h3>
+          <div class="text-white/60 italic mt-1" data-i18n="p2_tag"></div>
+          <p class="text-white/70 mt-2" data-i18n="p2_desc"></p>
+          <div class="mt-4 text-white/60 text-sm" data-i18n="p2_price"></div>
+          <a href="#brief-section" class="mt-6 pill bg-rose-200 hover:bg-rose-100 text-slate-900 text-sm font-medium px-4 py-2 self-start" data-i18n="cta_ideas" data-track="pkg_p2"></a>
+        </article>
+        <!-- P3 -->
+        <article class="card glass border border-white/10 rounded-3xl p-6 flex flex-col">
+          <h3 class="text-xl font-semibold" data-i18n="p3_title"></h3>
+          <div class="text-white/60 italic mt-1" data-i18n="p3_tag"></div>
+          <p class="text-white/70 mt-2" data-i18n="p3_desc"></p>
+          <div class="mt-4 text-white/60 text-sm" data-i18n="p3_price"></div>
+          <a href="#brief-section" class="mt-6 pill bg-rose-200 hover:bg-rose-100 text-slate-900 text-sm font-medium px-4 py-2 self-start" data-i18n="cta_ideas" data-track="pkg_p3"></a>
+        </article>
+        <!-- P4 -->
+        <article class="card glass border border-white/10 rounded-3xl p-6 flex flex-col">
+          <h3 class="text-xl font-semibold" data-i18n="p4_title"></h3>
+          <div class="text-white/60 italic mt-1" data-i18n="p4_tag"></div>
+          <p class="text-white/70 mt-2" data-i18n="p4_desc"></p>
+          <div class="mt-4 text-white/60 text-sm" data-i18n="p4_price"></div>
+          <a href="#brief-section" class="mt-6 pill bg-rose-200 hover:bg-rose-100 text-slate-900 text-sm font-medium px-4 py-2 self-start" data-i18n="cta_ideas" data-track="pkg_p4"></a>
+        </article>
+        <!-- P5 -->
+        <article class="card glass border border-white/10 rounded-3xl p-6 flex flex-col">
+          <h3 class="text-xl font-semibold" data-i18n="p5_title"></h3>
+          <div class="text-white/60 italic mt-1" data-i18n="p5_tag"></div>
+          <p class="text-white/70 mt-2" data-i18n="p5_desc"></p>
+          <div class="mt-4 text-white/60 text-sm" data-i18n="p5_price"></div>
+          <a href="#brief-section" class="mt-6 pill bg-rose-200 hover:bg-rose-100 text-slate-900 text-sm font-medium px-4 py-2 self-start" data-i18n="cta_ideas" data-track="pkg_p5"></a>
+        </article>
+      </div>
+      <p class="text-white/60 text-sm mt-4" data-i18n="add_ons"></p>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section id="process" class="py-10 md:py-14 section">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl md:text-3xl font-semibold mb-6" data-i18n="process_title"></h2>
+      <ol class="grid md:grid-cols-2 gap-4 list-decimal list-inside text-white/80">
+        <li data-i18n="step1"></li>
+        <li data-i18n="step2"></li>
+        <li data-i18n="step3"></li>
+        <li data-i18n="step4"></li>
+        <li data-i18n="step5"></li>
+        <li data-i18n="step6"></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Portfolio preview -->
+  <section id="portfolio" class="py-10 md:py-14 section">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl md:text-3xl font-semibold mb-6" data-i18n="portfolio_title"></h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="card rounded-2xl overflow-hidden border border-white/10"><div class="aspect-[4/3] bg-white/5 flex items-center justify-center">Airport → Home Glow‑up</div></div>
+        <div class="card rounded-2xl overflow-hidden border border-white/10"><div class="aspect-[4/3] bg-white/5 flex items-center justify-center">Sunset Yacht Proposal</div></div>
+        <div class="card rounded-2xl overflow-hidden border border-white/10"><div class="aspect-[4/3] bg-white/5 flex items-center justify-center">Desert Golden Hour</div></div>
+        <div class="card rounded-2xl overflow-hidden border border-white/10"><div class="aspect-[4/3] bg-white/5 flex items-center justify-center">No‑Reason Home Surprise</div></div>
+        <div class="card rounded-2xl overflow-hidden border border-white/10"><div class="aspect-[4/3] bg-white/5 flex items-center justify-center">Private Beach Dinner</div></div>
+        <div class="card rounded-2xl overflow-hidden border border-white/10"><div class="aspect-[4/3] bg-white/5 flex items-center justify-center">LDR Three‑Wave Surprise</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Ideas -->
+  <section class="py-10 md:py-14 section">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-8 items-center">
+      <div>
+        <h3 class="text-2xl font-semibold mb-3" data-i18n="ctaideas_title"></h3>
+        <p class="text-white/80" data-i18n="ctaideas_text"></p>
+        <div class="mt-6 flex gap-3">
+          <a href="https://wa.me/0000000000" target="_blank" class="pill bg-white text-slate-900 font-medium px-5 py-3" data-i18n="cta_whatsapp" data-track="mid_whatsapp"></a>
+          <a href="#brief-section" class="pill glass border border-white/10 px-5 py-3" data-i18n="cta_ideas" data-track="mid_getideas"></a>
+        </div>
+        <div class="mt-3 text-white/60 text-sm"><a href="tel:+971000000000" class="underline decoration-dotted" data-i18n="cta_call_link"></a></div>
+      </div>
+      <div class="glass border border-white/10 rounded-3xl p-6 text-white/70">Insert a reaction Reel thumbnail / before‑after collage</div>
+    </div>
+  </section>
+
+  <!-- Brief form -->
+  <section id="brief-section" class="py-10 md:py-14 section">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl md:text-3xl font-semibold mb-6" data-i18n="form_title"></h2>
+      <form id="brief" class="grid md:grid-cols-2 gap-4">
+        <label class="block"><span class="text-sm text-white/70" data-i18n="f_name"></span><input name="name" required class="mt-1 w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2" /></label>
+        <label class="block"><span class="text-sm text-white/70" data-i18n="f_phone"></span><input name="phone" required class="mt-1 w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2" /></label>
+        <label class="block"><span class="text-sm text-white/70" data-i18n="f_email"></span><input type="email" name="email" class="mt-1 w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2" /></label>
+        <label class="block"><span class="text-sm text-white/70" data-i18n="f_datetime"></span><input type="text" name="datetime" placeholder="e.g., Oct 24, 17:00–20:00" class="mt-1 w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2" /></label>
+        <label class="block"><span class="text-sm text-white/70" data-i18n="f_budget"></span>
+          <select name="budget" class="mt-1 w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2">
+            <option>< 2k</option><option>2–5k</option><option>5–10k</option><option>10–20k</option><option>20k+</option>
+          </select>
+        </label>
+        <label class="block"><span class="text-sm text-white/70" data-i18n="f_loc"></span><select id="f_loc" name="location" class="mt-1 w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2"></select></label>
+        <label class="md:col-span-2 block"><span class="text-sm text-white/70" data-i18n="f_likes"></span><input name="likes" class="mt-1 w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2" /></label>
+        <label class="md:col-span-2 block"><span class="text-sm text-white/70" data-i18n="f_dislikes"></span><input name="dislikes" class="mt-1 w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2" /></label>
+        <label class="block"><span class="text-sm text-white/70" data-i18n="f_photo"></span><select id="f_photo" name="photo_video" class="mt-1 w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2"></select></label>
+        <label class="block"><span class="text-sm text-white/70 flex items-center gap-2"><span data-i18n="f_secret"></span><span class="text-white/40 text-xs">(0–100%)</span></span><input type="range" min="0" max="100" name="secrecy" class="mt-3 w-full" /></label>
+        <label class="md:col-span-2 block"><span class="text-sm text-white/70" data-i18n="f_comments"></span><textarea name="comments" rows="4" class="mt-1 w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2"></textarea></label>
+        <div class="md:col-span-2 flex items-center justify-between gap-4">
+          <p class="text-white/50 text-xs" data-i18n="policy"></p>
+          <button class="pill bg-rose-200 hover:bg-rose-100 text-slate-900 font-medium px-6 py-3" data-i18n="f_submit" data-track="form_submit_btn"></button>
+        </div>
+      </form>
+      <p class="text-white/60 text-xs mt-2" data-i18n="confidentiality"></p>
+      <div id="toast" class="hidden mt-4 pill bg-emerald-500/90 text-slate-900 px-4 py-2 w-max">✓ Sent! We’ll be in touch shortly.</div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-10 md:py-14 section">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl md:text-3xl font-semibold mb-6" data-i18n="faq_title"></h2>
+      <div class="grid md:grid-cols-2 gap-6">
+        <details class="glass border border-white/10 rounded-2xl p-5"><summary class="font-medium" data-i18n="q1"></summary><p class="mt-2 text-white/80" data-i18n="a1"></p></details>
+        <details class="glass border border-white/10 rounded-2xl p-5"><summary class="font-medium" data-i18n="q2"></summary><p class="mt-2 text-white/80" data-i18n="a2"></p></details>
+        <details class="glass border border-white/10 rounded-2xl p-5"><summary class="font-medium" data-i18n="q3"></summary><p class="mt-2 text-white/80" data-i18n="a3"></p></details>
+        <details class="glass border border-white/10 rounded-2xl p-5"><summary class="font-medium" data-i18n="q4"></summary><p class="mt-2 text-white/80" data-i18n="a4"></p></details>
+        <details class="glass border border-white/10 rounded-2xl p-5 md:col-span-2"><summary class="font-medium" data-i18n="q5"></summary><p class="mt-2 text-white/80" data-i18n="a5"></p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacts -->
+  <section id="contacts" class="py-10 md:py-14 section">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl md:text-3xl font-semibold mb-4" data-i18n="contacts_title"></h2>
+      <div class="glass border border-white/10 rounded-2xl p-6 grid sm:grid-cols-2 gap-6">
+        <div>
+          <div class="text-white/80">WhatsApp: <a href="https://wa.me/0000000000" target="_blank" class="underline decoration-dotted">+971 XX XXX XXXX</a></div>
+          <div class="text-white/80">Email: <a href="mailto:hello@amore.ae" class="underline decoration-dotted">hello@amore.ae</a></div>
+          <div class="text-white/60 mt-2" data-i18n="contacts_copy"></div>
+        </div>
+        <div class="text-white/60">Socials: IG/TikTok @amore</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer + sticky CTA -->
+  <footer class="pt-8 pb-24 md:pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-white/50 text-sm">© AMORE · <span data-i18n="footer_line"></span></div>
+  </footer>
+
+  <div class="fixed inset-x-0 bottom-0 z-50 md:hidden p-3">
+    <div class="glass border border-white/10 pill shadow-soft px-3 py-2 flex gap-2">
+      <a href="https://wa.me/0000000000" target="_blank" class="flex-1 pill bg-white text-slate-900 text-center py-2" data-i18n="cta_whatsapp" data-track="sticky_whatsapp"></a>
+      <a href="#brief-section" class="flex-1 pill glass border border-white/10 text-center py-2" data-i18n="cta_ideas" data-track="sticky_ideas"></a>
+      <a href="tel:+971000000000" class="flex-1 pill glass border border-white/10 text-center py-2" data-i18n="cta_call" data-track="sticky_call"></a>
+    </div>
+  </div>
+</body>
+</html>
